@@ -10,6 +10,12 @@ typedef struct lacos {
 } amarras;
 
 void exibirMenu();
+void inserirNoInicio(amarras *cabeca, int valor);
+void inserirNoMeio(amarras *cabeca, int valor, int anteriorRef);
+void inserirNoFim(amarras *cabeca, int valor);
+void removerNoInicio(amarras *cabeca);
+void removerDoMeio(amarras *cabeca, int valorRef);
+void removerDoFim(amarras *cabeca);
 void imprimirAmarras(amarras *cabeca);
 void iWantToBreakFree(amarras **lista);
 
@@ -17,8 +23,8 @@ int main(){
     amarras *cabeca = malloc(sizeof(amarras));
     if (cabeca == NULL)
         return 1;
-    cabeca->prox = NULL;
-    cabeca->anterior = NULL;
+    cabeca->prox = cabeca;
+    cabeca->anterior = cabeca;
 
     int opcao, valor, valorRef, sair = FALSE;
 
@@ -91,17 +97,18 @@ void exibirMenu(){
 void imprimirAmarras(amarras *cabeca){
 
     printf("\nA Lista: ");
-    cabeca = cabeca->prox;
-    while (cabeca){
-        printf("%d\t", cabeca->valor);
-        cabeca = cabeca->prox;
+    amarras *aux = cabeca->prox;
+    while (aux != cabeca){
+        printf("%d\t", aux->valor);
+        aux = aux->prox;
     }
     printf("\n");
 }
 
 void iWantToBreakFree(amarras **lista){
     amarras *aux;
-    int fim = (*lista)
+    (*lista)->anterior->prox = NULL;
+
     while (*lista){
         aux = *lista;
         *lista = (*lista)->prox;
