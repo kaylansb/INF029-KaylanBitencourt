@@ -94,10 +94,14 @@ void inserirNoInicio(amarras *cabeca, int valor){
     if (novo == NULL)
         return;
 
+    if (cabeca->prox != NULL)
+        cabeca->prox->anterior = novo;
+    
     novo->valor = valor;
     novo->anterior = cabeca;
     novo->prox = cabeca->prox;
     cabeca->prox = novo;
+
 }
 
 void inserirNoMeio(amarras *cabeca, int valor, int anteriorRef){
@@ -149,10 +153,14 @@ void removerDoMeio(amarras *cabeca, int valorRef){
     else {
         do {
             cabeca = cabeca->prox;
-        } while (cabeca != NULL && cabeca->valor != valorRef);
+        } 
+        while (cabeca != NULL && cabeca->valor != valorRef);
 
         if (cabeca){
-            (cabeca->anterior)->prox = cabeca->prox;
+            if (cabeca->prox != NULL)
+                cabeca->prox->anterior = cabeca->anterior;
+            
+            cabeca->anterior->prox = cabeca->prox;
             free(cabeca);
         }
         else
