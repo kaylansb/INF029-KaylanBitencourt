@@ -15,6 +15,7 @@ void inserirNoMeio(amarras *cabeca, int valor, int anteriorRef);
 void inserirNoFim(amarras *cabeca, int valor);
 void removerNoInicio(amarras *cabeca);
 void removerDoMeio(amarras *cabeca, int valorRef);
+void removerDoFim(amarras *cabeca);
 void imprimirAmarras(amarras *cabeca);
 void iWantToBreakFree(amarras **lista);
 
@@ -64,6 +65,10 @@ int main(){
                 removerDoMeio(cabeca, valorRef);
             break;
 
+            case 6: 
+                removerDoFim(cabeca);
+            break;
+
             default: printf("Valor invalido.\n");
         }
 
@@ -84,6 +89,7 @@ void exibirMenu(){
     printf("3. Inserir no final\n");
     printf("4. Remover do inicio\n");
     printf("5. Remover do meio\n");
+    printf("6. Remover do final\n");
     printf("---------------------------\n");
     printf("Digite sua escolha: ");
 }
@@ -166,6 +172,20 @@ void removerDoMeio(amarras *cabeca, int valorRef){
         else
             printf("Valor não encontrado!\n");
     }
+}
+
+void removerDoFim(amarras *cabeca){
+    if (cabeca->prox == NULL)
+        return;
+
+    do {
+        cabeca = cabeca->prox;
+    } 
+    while (cabeca->prox != NULL);
+
+    cabeca->anterior->prox = NULL;
+    free(cabeca);
+
 }
 
 void imprimirAmarras(amarras *cabeca){
