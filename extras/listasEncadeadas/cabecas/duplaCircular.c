@@ -17,6 +17,7 @@ void removerNoInicio(amarras *cabeca);
 void removerDoMeio(amarras *cabeca, int valorRef);
 void removerDoFim(amarras *cabeca);
 void imprimirAmarras(amarras *cabeca);
+void imprimirAmarrasAoContrario(amarras *cabeca);
 void iWantToBreakFree(amarras **lista);
 
 int main(){
@@ -25,6 +26,7 @@ int main(){
         return 1;
     cabeca->prox = cabeca;
     cabeca->anterior = cabeca;
+    cabeca->valor = 0;
 
     int opcao, valor, valorRef, sair = FALSE;
 
@@ -52,20 +54,20 @@ int main(){
             case 3:
                 printf("Digite um valor para inserir na lista: ");
                 scanf("%d", &valor);
-                inserirNoFim(cabeca, valor);                
+                inserirNoFim(cabeca, valor);
             break;
 
-            case 4: 
+            case 4:
                 removerNoInicio(cabeca);
             break;
 
-            case 5: 
+            case 5:
                 printf("Digite um valor a ser removido: ");
                 scanf("%d", &valorRef);
                 removerDoMeio(cabeca, valorRef);
             break;
 
-            case 6: 
+            case 6:
                 removerDoFim(cabeca);
             break;
 
@@ -73,6 +75,7 @@ int main(){
         }
 
         imprimirAmarras(cabeca);
+        imprimirAmarrasAoContrario(cabeca);
     }
 
 
@@ -94,6 +97,91 @@ void exibirMenu(){
     printf("Digite sua escolha: ");
 }
 
+void inserirNoInicio(amarras *cabeca, int valor){
+    amarras *novo = malloc(sizeof(amarras));
+    if (novo == NULL)
+        return;
+
+    novo->valor = valor;
+    novo->prox = cabeca->prox;
+    novo->anterior = cabeca;
+    cabeca->prox->anterior = novo;
+    cabeca->prox = novo;
+}
+
+void inserirNoMeio(amarras *cabeca, int valor, int valorRef){
+    amarras *novo = malloc(sizeof(amarras));
+    if (novo == NULL)
+        return;
+
+    amarras *aux = cabeca->prox;
+    while (aux != cabeca && aux->valor != valorRef){
+        aux = aux->prox;
+    }
+
+    novo->valor = valor;
+    if (aux == cabeca){
+        cabeca->anterior->prox = novo;
+        novo->anterior = cabeca->anterior;
+        novo->prox = cabeca;
+        cabeca->anterior = novo;
+    }
+    else {
+        novo->prox = aux->prox;
+        novo->anterior = aux;
+        aux->prox->anterior = novo;
+        aux->prox = novo;
+    }
+}
+
+void inserirNoFim(amarras *cabeca, int valor){
+    amarras *novo = malloc(sizeof(amarras));
+    if (novo == NULL)
+        return;
+
+    novo->valor = valor;
+    novo->anterior = cabeca->anterior;
+    novo->prox = cabeca;
+    cabeca->anterior->prox = novo;
+    cabeca->anterior = novo;
+}
+
+void removerNoInicio(amarras *cabeca){
+    if (cabeca->prox == cabeca)
+        return;
+
+    amarras *aux = cabeca->prox;
+    cabeca->prox = aux->prox;
+    aux->prox->anterior = cabeca;
+    free(aux);
+}
+
+void removerDoMeio(amarras *cabeca, int valorRef){
+    if (cabeca->prox == cabeca)
+        return;
+
+    amarras *aux = cabeca->prox;
+    while (aux != cabeca && aux->valor != valorRef){
+        aux = aux->prox;
+    }
+
+    if (aux != cabeca){
+        aux->anterior->prox = aux->prox;
+        aux->prox->anterior = aux->anterior;
+        free(aux);
+    }
+}
+
+void removerDoFim(amarras *cabeca){
+    if (cabeca->prox == cabeca)
+        return;
+
+    amarras *aux = cabeca->anterior;
+    aux->anterior->prox = cabeca;
+    cabeca->anterior = aux->anterior;
+    free(aux);
+}
+
 void imprimirAmarras(amarras *cabeca){
 
     printf("\nA Lista: ");
@@ -101,6 +189,17 @@ void imprimirAmarras(amarras *cabeca){
     while (aux != cabeca){
         printf("%d\t", aux->valor);
         aux = aux->prox;
+    }
+    printf("\n");
+}
+
+void imprimirAmarrasAoContrario(amarras *cabeca){
+
+    printf("\nA Lista ao contrário:\n");
+    amarras *aux = cabeca->anterior;
+    while (aux != cabeca){
+        printf("%d\t", aux->valor);
+        aux = aux->anterior;
     }
     printf("\n");
 }
