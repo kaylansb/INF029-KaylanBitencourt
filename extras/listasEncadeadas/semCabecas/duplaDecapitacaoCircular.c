@@ -31,7 +31,7 @@ int main(){
         switch (opcao){
             case 0:
                 sair = TRUE;
-                break;
+            break;
 
             case 1:
                 printf("Digite um valor para inserir na lista: ");
