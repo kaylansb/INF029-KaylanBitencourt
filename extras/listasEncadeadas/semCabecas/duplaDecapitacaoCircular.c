@@ -11,7 +11,7 @@ typedef struct lacos {
 
 void exibirMenu();
 void inserirNoInicio(amarras **lista, int valor);
-// void inserirNoMeio(amarras **lista, int valor, int valorRef);
+void inserirNoMeio(amarras **lista, int valor, int valorRef);
 // void inserirNoFim(amarras **lista, int valor);
 // void removerNoInicio(amarras **lista);
 // void removerDoMeio(amarras **lista, int valorRef);
@@ -37,14 +37,14 @@ int main(){
                 printf("Digite um valor para inserir na lista: ");
                 scanf("%d", &valor);
                 inserirNoInicio(&lista, valor);
-                break;
-/*
+            break;
+
             case 2:
                 printf("Digite um valor para inserir na lista e um valor de referência: ");
                 scanf("%d %d", &valor, &valorRef);
                 inserirNoMeio(&lista, valor, valorRef);
                 break;
-
+/*
             case 3:
                 printf("Digite um valor para inserir na lista: ");
                 scanf("%d", &valor);
@@ -101,14 +101,24 @@ void inserirNoInicio(amarras **lista, int valor){
         *lista = novo;
     }
     else {
-        if ((*lista)->prox == *lista)
-            (*lista)->prox = novo;
-
         novo->prox = *lista;
         novo->anterior = (*lista)->anterior;
+        (*lista)->anterior->prox = novo;
         (*lista)->anterior = novo;
         *lista = novo;
     }
+
+}
+
+void inserirNoMeio(amarras **lista, int valor, int valorRef){
+    if (*lista == NULL)
+        return;
+
+    amarras *aux = *lista;
+    while (aux != *lista && aux->valor != valorRef){
+        aux = aux->prox;
+    }
+
 
 }
 
