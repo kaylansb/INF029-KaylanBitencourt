@@ -12,10 +12,10 @@ typedef struct lacos {
 void exibirMenu();
 void inserirNoInicio(amarras **lista, int valor);
 void inserirNoMeio(amarras **lista, int valor, int valorRef);
-// void inserirNoFim(amarras **lista, int valor);
-// void removerNoInicio(amarras **lista);
-// void removerDoMeio(amarras **lista, int valorRef);
-// void removerDoFim(amarras **lista);
+void inserirNoFim(amarras **lista, int valor);
+void removerNoInicio(amarras **lista);
+void removerDoMeio(amarras **lista, int valorRef);
+void removerDoFim(amarras **lista);
 void imprimirAmarras(amarras *lista);
 void iWantToBreakFree(amarras **lista);
 
@@ -43,31 +43,32 @@ int main(){
                 printf("Digite um valor para inserir na lista e um valor de referência: ");
                 scanf("%d %d", &valor, &valorRef);
                 inserirNoMeio(&lista, valor, valorRef);
-                break;
-/*
+            break;
+
             case 3:
                 printf("Digite um valor para inserir na lista: ");
                 scanf("%d", &valor);
                 inserirNoFim(&lista, valor);
-                break;
+            break;
 
             case 4:
                 removerNoInicio(&lista);
-                break;
+            break;
 
             case 5:
                 printf("Digite um valor para ser removido: ");
                 scanf("%d", &valorRef);
                 removerDoMeio(&lista, valorRef);
-                break;
+            break;
 
             case 6:
                 removerDoFim(&lista);
-                break;*/
+            break;
 
             default: printf("Opção Inválida!\n");
 
         }
+
         imprimirAmarras(lista);
     }
 
@@ -115,11 +116,94 @@ void inserirNoMeio(amarras **lista, int valor, int valorRef){
         return;
 
     amarras *aux = *lista;
-    while (aux != *lista && aux->valor != valorRef){
+    while (aux != (*lista)->anterior && aux->valor != valorRef){
         aux = aux->prox;
     }
 
+    if (aux->valor == valorRef){
+        amarras *novo = malloc(sizeof(amarras));
+        if (novo == NULL)
+            return;
 
+        novo->valor = valor;
+        novo->prox = aux->prox;
+        novo->anterior = aux;
+        aux->prox->anterior = novo;
+        aux->prox = novo;
+    }
+}
+
+void inserirNoFim(amarras **lista, int valor){
+    amarras *novo = malloc(sizeof(amarras));
+    if (novo == NULL)
+        return;
+
+    novo->valor = valor;
+    if (*lista == NULL){
+        novo->prox = novo;
+        novo->anterior = novo;
+        *lista = novo;
+    }
+    else {
+        novo->prox = *lista;
+        novo->anterior = (*lista)->anterior;
+        (*lista)->anterior->prox = novo;
+        (*lista)->anterior = novo;
+    }
+}
+
+void removerNoInicio(amarras **lista){
+    if (*lista == NULL)
+        return;
+
+    amarras *aux = *lista;
+    if ((*lista)->prox == *lista)
+        *lista = NULL;
+
+    else {
+        (*lista)->anterior->prox = (*lista)->prox;
+        (*lista)->prox->anterior = (*lista)->anterior;
+        *lista = (*lista)->prox;
+    }
+
+    free(aux);
+}
+
+void removerDoMeio(amarras **lista, int valorRef){
+    if (*lista == NULL)
+        return;
+
+    if ((*lista)->valor == valorRef)
+        removerNoInicio(lista);
+    else {
+        amarras *aux = (*lista)->prox;
+        while (aux != *lista && aux->valor != valorRef){
+            aux = aux->prox;
+        }
+
+        if (aux->valor == valorRef){
+            aux->anterior->prox = aux->prox;
+            aux->prox->anterior = aux->anterior;
+            free(aux);
+        }
+    }
+
+}
+
+void removerDoFim(amarras **lista){
+    if (*lista == NULL)
+        return;
+
+    amarras *aux = *lista;
+    if ((*lista)->prox == *lista)
+        *lista = NULL;
+    else {
+        aux = aux->anterior;
+        aux->anterior->prox = aux->prox;
+        aux->prox->anterior = aux->anterior;
+    }
+
+    free(aux);
 }
 
 void imprimirAmarras(amarras *lista){
@@ -138,7 +222,7 @@ void imprimirAmarras(amarras *lista){
 }
 
 void iWantToBreakFree(amarras **lista){
-    if (lista == NULL)
+    if (*lista == NULL)
         return;
 
     amarras *aux;
