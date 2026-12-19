@@ -129,4 +129,5 @@ void iWantToBreakFree(pilha **expressao){
         (*expressao)->topo = (*expressao)->topo->abaixo;
         free(aux);
     }
+    free(*expressao);
 }
