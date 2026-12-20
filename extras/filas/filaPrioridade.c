@@ -76,6 +76,7 @@ int main(){
 
             default: printf("Opção inválida!\n");
         }
+
         printf("Fila Prioridade:\n");
         imprimirFila(priorizando);
 
@@ -89,8 +90,11 @@ int main(){
     printf("Fila atoa:\n");
     imprimirFila(atoa);
 
-        iWantToBreakFree(priorizando);
-        iWantToBreakFree(atoa);
+    iWantToBreakFree(priorizando);
+    iWantToBreakFree(atoa);
+
+    free(priorizando);
+    free(atoa);
 
     return 0;
 }
