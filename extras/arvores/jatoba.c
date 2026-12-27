@@ -3,6 +3,8 @@
 
 #define ESQUERDA 0
 #define DIREITA 1
+#define TRUE 1
+#define FALSE 0
 
 typedef struct galho {
     int valor;
@@ -16,16 +18,42 @@ typedef struct arvore {
 void inserirGalho(Arvore *jatoba, int valor);
 void quebrarUmGalho(Arvore *jatoba, int valor);
 Galho *procurarSubstitutoDoRemovido(Galho *substituto, int flag);
+void imprimir(Galho *galho);
 
 int main(){
+    int opcao, valor, sair = FALSE;
     Arvore *jatoba = malloc(sizeof(Arvore));
     if (jatoba == NULL)
         return -1;
 
     jatoba->raiz = NULL;
 
+    while (!sair){
+        printf("Digitar opção: ");
+        scanf("%d", &opcao);
 
+        switch (opcao) {
+            case 0: sair = TRUE;
+            break;
 
+            case 1:
+                printf("Digite um valor para inserir: ");
+                scanf("%d", &valor);
+                inserirGalho(jatoba, valor);
+            break;
+
+            case 2:
+                printf("Digite um valor para remover: ");
+                scanf("%d", &valor);
+                quebrarUmGalho(jatoba, valor);
+            break;
+
+            default: printf("Valor inválido.\n");
+        }
+    }
+
+    imprimir(jatoba->raiz);
+    printf("\n");
 
     return 0;
 }
@@ -138,4 +166,18 @@ Galho *procurarSubstitutoDoRemovido(Galho *substituto, int flag){
     }
 
     return substituto;
+}
+
+// pre order
+void imprimir(Galho *galho){
+    if (galho == NULL)
+        return;
+
+    printf("%d\t", galho->valor);
+
+    if (galho->esq != NULL)
+        imprimir(galho->esq);
+
+    if (galho->dir != NULL)
+        imprimir(galho->dir);
 }
