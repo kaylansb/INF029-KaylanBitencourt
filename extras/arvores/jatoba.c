@@ -280,3 +280,4 @@ void desmatarArvore(Galho *galho){ // (pos order)
 //
 //     free(removido);
 // }
+''
